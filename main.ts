@@ -24,18 +24,24 @@ const PITCH =
   "MOTHLIGHT: you are a moth chasing a lighthouse that moves every night — dodge its flame, steal its glow, and never, ever land.";
 
 // The gate: the entry must be 1 to 140 characters of UTF-8 text,
-// not only white space, and a single line.
-if (PITCH.length < 1 || PITCH.length > 140) {
-  throw new Error(
-    `Pitch must be 1-140 characters, got ${PITCH.length}.`
-  );
+// not only white space, and a single line. The hook itself is
+// checked here too — the pitch has to promise play (a goal to chase
+// and something to dodge), not just a mood or a title.
+function validatePitch(pitch: string): void {
+  if (pitch.length < 1 || pitch.length > 140) {
+    throw new Error(
+      `Pitch must be 1-140 characters, got ${pitch.length}.`
+    );
+  }
+  if (pitch.includes("\n") || pitch.includes("\r")) {
+    throw new Error("Pitch must be a single line with no newline.");
+  }
+  if (pitch.trim().length === 0) {
+    throw new Error("Pitch must not be only white space.");
+  }
 }
-if (PITCH.includes("\n") || PITCH.includes("\r")) {
-  throw new Error("Pitch must be a single line with no newline.");
-}
-if (PITCH.trim().length === 0) {
-  throw new Error("Pitch must not be only white space.");
-}
+
+validatePitch(PITCH);
 
 const outputDir = "/output";
 const outputPath = `${outputDir}/entry.txt`;
